@@ -848,6 +848,106 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .wallet-hero {
+    margin: 6px 0 10px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(244,196,48,0.22), rgba(217,119,6,0.14));
+    border: 1px solid rgba(244,196,48,0.45);
+    text-align: center;
+  }
+  .wallet-hero .wh-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: #fde68a;
+    font-weight: 700;
+  }
+  .wallet-hero .wh-val {
+    font-size: 28px;
+    font-weight: 900;
+    color: #facc15;
+    margin-top: 2px;
+  }
+  .wallet-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 0 0 10px;
+  }
+  .wallet-stat {
+    padding: 8px 6px;
+    border-radius: 10px;
+    background: rgba(15,23,42,0.72);
+    border: 1px solid rgba(255,255,255,0.12);
+    text-align: center;
+  }
+  .wallet-stat .ws-lbl { font-size: 9.5px; color: #94a3b8; }
+  .wallet-stat .ws-val { font-size: 12.5px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+  .wallet-last {
+    font-size: 11px;
+    color: #cbd5e1;
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.32);
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+  }
+  .shop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 6px 0 10px;
+    text-align: left;
+  }
+  .shop-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: rgba(15,23,42,0.68);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .shop-item .si-ico { font-size: 20px; flex-shrink: 0; }
+  .shop-item .si-body { flex: 1; min-width: 0; }
+  .shop-item .si-name { font-size: 12px; font-weight: 800; color: #f8fafc; }
+  .shop-item .si-desc { font-size: 10.5px; color: #94a3b8; margin-top: 1px; }
+  .shop-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(244,196,48,0.16);
+    border: 1px solid rgba(244,196,48,0.4);
+    border-radius: 999px;
+    padding: 3px 7px;
+    white-space: nowrap;
+  }
+  .transfer-box {
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: rgba(56,189,248,0.1);
+    border: 1px dashed rgba(56,189,248,0.45);
+    font-size: 11px;
+    color: #bae6fd;
+    text-align: left;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .wallet-pill-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(244,196,48,0.16);
+    border: 1px solid rgba(244,196,48,0.45);
+    color: #fde047;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
   .login-icon-wrap {
     display: flex;
     justify-content: center;
@@ -1105,6 +1205,7 @@
             <div id="acctNameText" class="acct-name">Rider Blacky</div>
             <div id="acctEmailText" class="acct-sub">email@gmail.com</div>
             <div id="acctWaText" class="acct-wa-line empty">WA: Belum diatur</div>
+            <button id="btnOpenWalletCard" class="wallet-pill-line" type="button">🪙 <span id="acctCoinCount">0</span> Koin • Wallet</button>
           </div>
           <div class="acct-actions">
             <button id="btnOpenWa" class="mini-pill-btn gold" type="button">📱 Update WA</button>
@@ -1178,6 +1279,7 @@
       </div>
       <div class="btn-row">
         <button id="btnReplay" class="btn btn-primary" type="button">Main Lagi</button>
+        <button id="btnWalletEnd" class="btn btn-secondary" type="button">🪙 Wallet</button>
         <button id="btnBoardEnd" class="btn btn-ghost" type="button">🏆 Top 10</button>
       </div>
       <div id="endRecord" class="record-line"></div>
@@ -1242,6 +1344,58 @@
           <button id="btnWaVerify" class="btn btn-primary" type="button" style="flex:1;">Verifikasi &amp; Simpan ✓</button>
           <button id="btnWaBack" class="btn btn-secondary" type="button">Ubah Nomor</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WALLET COIN EMAS & TOOLS GAME (Q1 2027) -->
+  <div id="ovWallet" class="overlay">
+    <div class="card auth-card">
+      <div class="badge">Blacky Ecosystem • Wallet V2.0</div>
+      <h2 class="title" style="font-size:21px;margin-bottom:2px;">🪙 Wallet Coin Emas</h2>
+      <div class="wallet-hero">
+        <div class="wh-lbl">Saldo Coin Emas Akumulasi</div>
+        <div id="walCoins" class="wh-val">0 🪙</div>
+      </div>
+      <div class="wallet-stats">
+        <div class="wallet-stat">
+          <div class="ws-lbl">Total Jarak</div>
+          <div id="walDist" class="ws-val">0 m</div>
+        </div>
+        <div class="wallet-stat">
+          <div class="ws-lbl">Total Skor</div>
+          <div id="walScore" class="ws-val">0</div>
+        </div>
+        <div class="wallet-stat">
+          <div class="ws-lbl">Main</div>
+          <div id="walRuns" class="ws-val">0×</div>
+        </div>
+      </div>
+      <div id="walLastBox" class="wallet-last">Belum ada riwayat perjalanan tercatat.</div>
+      <div class="shop-list">
+        <div class="shop-item">
+          <span class="si-ico">⚡</span>
+          <div class="si-body">
+            <div class="si-name">Booster Kecepatan</div>
+            <div class="si-desc">Tukar coin emas untuk dorongan speed ekstra di lintasan.</div>
+          </div>
+          <span class="shop-badge">Segera Hadir</span>
+        </div>
+        <div class="shop-item">
+          <span class="si-ico">❤️</span>
+          <div class="si-body">
+            <div class="si-name">Nyawa Tambahan (maks. 5×)</div>
+            <div class="si-desc">Default game tetap 3× nyawa; bisa upgrade hingga 5×.</div>
+          </div>
+          <span class="shop-badge">Segera Hadir</span>
+        </div>
+      </div>
+      <div class="transfer-box">
+        🔁 <strong>Transfer Coin Emas Antar Pemain</strong><br>
+        Fitur kirim coin emas ke sesama rider akan dibuka saat peluncuran resmi di <strong>Google Play Store pada Q1 2027</strong>.
+      </div>
+      <div class="btn-row">
+        <button id="btnWalletClose" class="btn btn-primary" type="button" style="flex:1;">Tutup</button>
       </div>
     </div>
   </div>
@@ -1356,6 +1510,16 @@
   const btnWaResend = document.getElementById('btnWaResend');
   const btnWaVerify = document.getElementById('btnWaVerify');
   const btnWaBack = document.getElementById('btnWaBack');
+  const ovWallet = document.getElementById('ovWallet');
+  const btnOpenWalletCard = document.getElementById('btnOpenWalletCard');
+  const btnWalletEnd = document.getElementById('btnWalletEnd');
+  const btnWalletClose = document.getElementById('btnWalletClose');
+  const acctCoinCount = document.getElementById('acctCoinCount');
+  const walCoins = document.getElementById('walCoins');
+  const walDist = document.getElementById('walDist');
+  const walScore = document.getElementById('walScore');
+  const walRuns = document.getElementById('walRuns');
+  const walLastBox = document.getElementById('walLastBox');
   const ovBoard = document.getElementById('ovBoard');
   const lbList = document.getElementById('lbList');
   const lbConfirm = document.getElementById('lbConfirm');
@@ -1737,18 +1901,111 @@
     } catch (e) {}
   }
 
+  const WALLET_KEY = 'blacky_wallet_v1';
+  function loadWallet() {
+    try {
+      const w = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null');
+      return {
+        totalDist: Math.max(0, Math.round(Number(w && w.totalDist) || 0)),
+        totalScore: Math.max(0, Math.round(Number(w && w.totalScore) || 0)),
+        totalCoins: Math.max(0, Math.round(Number(w && w.totalCoins) || 0)),
+        totalRuns: Math.max(0, Math.round(Number(w && w.totalRuns) || 0)),
+        lastDist: Math.max(0, Math.round(Number(w && w.lastDist) || 0)),
+        lastScore: Math.max(0, Math.round(Number(w && w.lastScore) || 0)),
+        lastCoins: Math.max(0, Math.round(Number(w && w.lastCoins) || 0))
+      };
+    } catch (e) {
+      return { totalDist: 0, totalScore: 0, totalCoins: 0, totalRuns: 0, lastDist: 0, lastScore: 0, lastCoins: 0 };
+    }
+  }
+  function saveWallet(w) {
+    try { localStorage.setItem(WALLET_KEY, JSON.stringify(w)); } catch (e) {}
+  }
+  let wallet = loadWallet();
+
+  function syncWalletUI() {
+    if (acctCoinCount) acctCoinCount.textContent = wallet.totalCoins.toLocaleString('id-ID');
+    if (walCoins) walCoins.textContent = `${wallet.totalCoins.toLocaleString('id-ID')} 🪙`;
+    if (walDist) walDist.textContent = `${wallet.totalDist.toLocaleString('id-ID')} m`;
+    if (walScore) walScore.textContent = wallet.totalScore.toLocaleString('id-ID');
+    if (walRuns) walRuns.textContent = `${wallet.totalRuns.toLocaleString('id-ID')}×`;
+    if (walLastBox) {
+      walLastBox.textContent = wallet.totalRuns > 0
+        ? `Perjalanan terakhir: +${wallet.lastDist} m • +${wallet.lastScore.toLocaleString('id-ID')} skor • +${wallet.lastCoins} koin emas`
+        : 'Belum ada riwayat perjalanan tercatat.';
+    }
+  }
+
+  let prevOverlayBeforeWallet = null;
+  function openWallet() {
+    syncWalletUI();
+    prevOverlayBeforeWallet = ovStart.classList.contains('show') ? 'start'
+      : ovEnd.classList.contains('show') ? 'end'
+      : ovPause.classList.contains('show') ? 'pause'
+      : null;
+    ovStart.classList.remove('show');
+    ovEnd.classList.remove('show');
+    ovPause.classList.remove('show');
+    ovWallet.classList.add('show');
+  }
+  function closeWallet() {
+    ovWallet.classList.remove('show');
+    if (prevOverlayBeforeWallet) setOverlay(prevOverlayBeforeWallet);
+  }
+  if (btnOpenWalletCard) btnOpenWalletCard.addEventListener('click', openWallet);
+  if (btnWalletEnd) btnWalletEnd.addEventListener('click', openWallet);
+  if (btnWalletClose) btnWalletClose.addEventListener('click', closeWallet);
+
   function loadUserProfileFromFirebase(uid) {
     if (!fbDb || !fbLive || !uid) return;
     try {
       fbDb.collection('users').doc(String(uid)).get().then((snap) => {
         if (!snap.exists || !account || String(account.uid) !== String(uid)) return;
         const d = snap.data() || {};
+        let changed = false;
         if (d.whatsapp && !account.whatsapp) {
           account.whatsapp = String(d.whatsapp).slice(0, 20);
           saveAccount(account);
-          syncStartView();
+          changed = true;
         }
+        // Sync accumulated totals from server (never shrink existing local totals)
+        const sDist = Math.max(0, Math.round(Number(d.totalDist) || 0));
+        const sScore = Math.max(0, Math.round(Number(d.totalScore) || 0));
+        const sCoins = Math.max(0, Math.round(Number(d.totalCoins) || 0));
+        const sRuns = Math.max(0, Math.round(Number(d.totalRuns) || 0));
+        if (sDist > wallet.totalDist || sScore > wallet.totalScore || sCoins > wallet.totalCoins || sRuns > wallet.totalRuns) {
+          wallet.totalDist = Math.max(wallet.totalDist, sDist);
+          wallet.totalScore = Math.max(wallet.totalScore, sScore);
+          wallet.totalCoins = Math.max(wallet.totalCoins, sCoins);
+          wallet.totalRuns = Math.max(wallet.totalRuns, sRuns);
+          if (d.lastDist != null) wallet.lastDist = Math.max(0, Math.round(Number(d.lastDist) || 0));
+          if (d.lastScore != null) wallet.lastScore = Math.max(0, Math.round(Number(d.lastScore) || 0));
+          if (d.lastCoins != null) wallet.lastCoins = Math.max(0, Math.round(Number(d.lastCoins) || 0));
+          saveWallet(wallet);
+          syncWalletUI();
+        }
+        if (changed) syncStartView();
       }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function saveAccumulatedStatsToFirebase(run) {
+    if (!fbDb || !fbLive || !account || !account.uid || account.previewMode || !window.firebase || !window.firebase.firestore) return;
+    try {
+      const fv = window.firebase.firestore.FieldValue;
+      fbDb.collection('users').doc(String(account.uid)).set({
+        uid: String(account.uid),
+        nickname: String(account.nickname || 'Rider Blacky').slice(0, 16),
+        totalDist: fv.increment(run.dist),
+        totalScore: fv.increment(run.score),
+        totalCoins: fv.increment(run.coins),
+        totalRuns: fv.increment(1),
+        lastDist: run.dist,
+        lastScore: run.score,
+        lastCoins: run.coins,
+        lastPlayedAt: fv.serverTimestamp(),
+        updatedAt: fv.serverTimestamp()
+      }, { merge: true }).catch(err => console.warn('Gagal akumulasi wallet ke Firebase:', err));
     } catch (e) {}
   }
 
@@ -1869,6 +2126,7 @@
         uid: (account && account.uid) ? String(account.uid) : '',
         score: run.score,
         dist: run.dist,
+        coins: Math.max(0, Math.round(run.coins || 0)),
         won: !!run.won,
         createdAt: window.firebase.firestore.FieldValue.serverTimestamp()
       };
@@ -1881,16 +2139,15 @@
 
   function dedupeBestByRider(entries) {
     const sorted = entries.slice().sort((a, b) => (b.score - a.score) || (b.dist - a.dist));
-    const seen = new Set();
+    const seenUid = new Set();
+    const seenName = new Set();
     const out = [];
     for (const entry of sorted) {
-      const key = entry.uid
-        ? ('uid:' + entry.uid)
-        : (entry.legacyEmail
-          ? ('email:' + entry.legacyEmail)
-          : ('name:' + String(entry.name || 'rider').toLowerCase().trim()));
-      if (seen.has(key)) continue;
-      seen.add(key);
+      const uidKey = entry.uid ? String(entry.uid) : '';
+      const nameKey = String(entry.name || 'rider').toLowerCase().trim();
+      if ((uidKey && seenUid.has(uidKey)) || (nameKey && seenName.has(nameKey))) continue;
+      if (uidKey) seenUid.add(uidKey);
+      if (nameKey) seenName.add(nameKey);
       out.push(entry);
     }
     return out;
@@ -1930,14 +2187,28 @@
       </div>`;
     }).join('');
   }
-  function recordRunAndGetRank(score, dist, won) {
+  function recordRunAndGetRank(score, dist, won, coins = 0) {
     const name = getRiderName();
     const id = 'me_' + Date.now();
-    const runObj = { id, name, score: Math.round(score), dist: Math.round(dist), won: !!won, ts: Date.now() };
+    const cVal = Math.max(0, Math.round(coins || 0));
+    const dVal = Math.max(0, Math.round(dist || 0));
+    const scVal = Math.max(0, Math.round(score || 0));
+    const runObj = { id, name, score: scVal, dist: dVal, coins: cVal, won: !!won, ts: Date.now() };
     const runs = loadPlayerRuns();
     runs.push(runObj);
     runs.sort((a, b) => (b.score - a.score) || (b.dist - a.dist));
     savePlayerRuns(runs);
+    // Accumulate total distance, score & gold coins locally and on server (users/{uid})
+    wallet.totalDist += dVal;
+    wallet.totalScore += scVal;
+    wallet.totalCoins += cVal;
+    wallet.totalRuns += 1;
+    wallet.lastDist = dVal;
+    wallet.lastScore = scVal;
+    wallet.lastCoins = cVal;
+    saveWallet(wallet);
+    syncWalletUI();
+    saveAccumulatedStatsToFirebase(runObj);
     saveScoreToFirebase(runObj);
     const sorted = getSortedGlobalBoard();
     const rank = sorted.findIndex(r => r.id === id) + 1;
@@ -2085,6 +2356,7 @@
       authFlow.style.display = 'block';
       clearErr(authErrLogin);
     }
+    syncWalletUI();
   }
   syncStartView();
 
@@ -2612,6 +2884,7 @@
     ovEnd.classList.toggle('show', which === 'end');
     ovBoard.classList.toggle('show', which === 'board');
     ovProduct.classList.toggle('show', which === 'product');
+    ovWallet.classList.toggle('show', which === 'wallet');
     hud.classList.toggle('hidden', which === 'start');
     btnPause.textContent = which === 'pause' ? '▶' : '⏸';
   }
@@ -2646,7 +2919,7 @@
   }
 
   function endGame(st) {
-    trackSponsorEvent('game_finish', { sponsorId: '_summary', brand: 'BLACKY', type: String(st || 'end'), dist: s.dist });
+    trackSponsorEvent('game_finish', { sponsorId: '_summary', brand: 'BLACKY', type: String(st || 'end'), dist: Math.floor(s.m || 0) });
     s.state = st;
     s.t = 0;
     updateEngineSound(0, false);
@@ -2692,7 +2965,7 @@
     stScore.textContent = s.score.toLocaleString('id-ID');
     stCoins.textContent = s.coins;
     stFuel.textContent = `${Math.max(0, Math.round(s.fuel))}%`;
-    const runResult = recordRunAndGetRank(s.score, flooredM, st === 'win');
+    const runResult = recordRunAndGetRank(s.score, flooredM, st === 'win', s.coins);
     s.lastRunId = runResult.id;
     endRankWrap.innerHTML = runResult.inTop10
       ? `<div class="rank-pill">🏆 Masuk Top 10! Peringkat #${runResult.rank} Global</div>`
